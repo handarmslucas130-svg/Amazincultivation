@@ -7,13 +7,14 @@
     android:padding="16dp"
     android:background="#E3F2FD">
 
-    <ImageView
-        android:id="@+id/imgCatIcon"
+    <TextView
+        android:id="@+id/txtCatIcon"
         android:layout_width="56dp"
         android:layout_height="56dp"
-        android:padding="12dp"
-        android:background="@drawable/circle_bg"
-        android:src="@drawable/ic_folder" />
+        android:gravity="center"
+        android:textSize="24sp"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/circle_bg" />
 
     <TextView
         android:id="@+id/txtCatName"
