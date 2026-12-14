@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#212121</color>
+    <color name="bg_darker">#121212</color>
+    <color name="surface">#2A2A2A</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_grey">#B0B0B0</color>
+    <color name="accent_blue">#1E88E5</color>
+    <color name="accent_yellow">#FFD600</color>
+    <color name="drawer_bg">#202124</color>
+</resources>

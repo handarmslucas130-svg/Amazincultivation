@@ -11,3 +11,6 @@ filebox/gen/
 filebox/res-compiled.zip
 filebox/debug.keystore
 my-rea/package-lock.json
+
+Screenshot_*.jpg
+Screenshot_*.png

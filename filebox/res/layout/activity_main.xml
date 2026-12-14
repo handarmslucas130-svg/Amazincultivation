@@ -1,14 +1,188 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#FFFFFF">
+    android:background="@color/bg_dark">
 
+    <!-- Main content -->
+    <LinearLayout
+        android:id="@+id/mainContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- App bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="8dp"
+            android:background="@color/bg_darker">
+
+            <Button
+                android:id="@+id/btnMenu"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:text="☰"
+                android:textSize="18sp"
+                android:textColor="@color/text_white"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp" />
+
+            <TextView
+                android:id="@+id/txtPath"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="FileBox"
+                android:textColor="@color/text_white"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:paddingLeft="8dp" />
+
+            <Button
+                android:id="@+id/btnSearch"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:text="🔍"
+                android:textSize="16sp"
+                android:textColor="@color/text_white"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp" />
+
+            <Button
+                android:id="@+id/btnMore"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:text="⋮"
+                android:textSize="18sp"
+                android:textColor="@color/text_white"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp" />
+        </LinearLayout>
+
+        <!-- Search bar -->
+        <EditText
+            android:id="@+id/editSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Pesquisar na..."
+            android:textColor="@color/text_white"
+            android:textColorHint="@color/text_grey"
+            android:background="@color/surface"
+            android:padding="10dp" />
+
+        <!-- Home grid -->
+        <GridView
+            android:id="@+id/gridHome"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:numColumns="2"
+            android:verticalSpacing="8dp"
+            android:horizontalSpacing="8dp"
+            android:padding="8dp"
+            android:visibility="visible" />
+
+        <!-- File list -->
+        <ListView
+            android:id="@+id/listFiles"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:visibility="gone" />
+
+        <!-- Empty -->
+        <TextView
+            android:id="@+id/txtEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:textColor="@color/text_grey"
+            android:visibility="gone" />
+
+        <!-- Progress -->
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <!-- Bottom action row -->
+        <LinearLayout
+            android:id="@+id/bottomBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="4dp"
+            android:background="@color/bg_darker">
+
+            <Button
+                android:id="@+id/btnNewFolder"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Nova pasta"
+                android:textSize="11sp"
+                android:textColor="@color/text_white"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp" />
+
+            <Button
+                android:id="@+id/btnNewFile"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Novo arquivo"
+                android:textSize="11sp"
+                android:textColor="@color/text_white"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp" />
+
+            <Button
+                android:id="@+id/btnPaste"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Colar"
+                android:textSize="11sp"
+                android:textColor="@color/text_white"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp" />
+
+            <Button
+                android:id="@+id/btnSort"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Ordenar"
+                android:textSize="11sp"
+                android:textColor="@color/text_white"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp" />
+
+            <Button
+                android:id="@+id/btnSelect"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Selecionar"
+                android:textSize="11sp"
+                android:textColor="@color/text_white"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Selection bar (overlay top) -->
     <LinearLayout
         android:id="@+id/barSelection"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:padding="8dp"
@@ -27,244 +201,80 @@
 
         <Button
             android:id="@+id/btnSelCopy"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/copy"
-            android:textSize="12sp"
+            android:layout_weight="1"
+            android:text="Copiar"
+            android:textSize="11sp"
             android:minWidth="0dp"
-            android:textColor="#FFFFFF" />
+            android:textColor="#FFFFFF"
+            android:background="@android:color/transparent" />
 
         <Button
-            android:id="@+id/btnSelMove"
-            android:layout_width="wrap_content"
+            android:id="@+id/btnSelCut"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/move"
-            android:textSize="12sp"
+            android:layout_weight="1"
+            android:text="Cortar"
+            android:textSize="11sp"
             android:minWidth="0dp"
-            android:textColor="#FFFFFF" />
+            android:textColor="#FFFFFF"
+            android:background="@android:color/transparent" />
 
         <Button
             android:id="@+id/btnSelDelete"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/delete"
-            android:textSize="12sp"
-            android:minWidth="0dp"
-            android:textColor="#FFFFFF" />
-
-        <Button
-            android:id="@+id/btnSelCancel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/cancel"
-            android:textSize="12sp"
-            android:minWidth="0dp"
-            android:textColor="#FFFFFF" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:padding="4dp"
-        android:background="#1976D2">
-
-        <Button
-            android:id="@+id/btnHome"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Início"
+            android:text="Apagar"
             android:textSize="11sp"
             android:minWidth="0dp"
-            android:textColor="#FFFFFF" />
+            android:textColor="#FFFFFF"
+            android:background="@android:color/transparent" />
 
         <Button
-            android:id="@+id/btnRecent"
+            android:id="@+id/btnSelRename"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Recentes"
+            android:text="Renomear"
             android:textSize="11sp"
             android:minWidth="0dp"
-            android:textColor="#FFFFFF" />
+            android:textColor="#FFFFFF"
+            android:background="@android:color/transparent" />
 
         <Button
-            android:id="@+id/btnFavorites"
+            android:id="@+id/btnSelMore"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Favoritos"
+            android:text="Mais"
             android:textSize="11sp"
             android:minWidth="0dp"
-            android:textColor="#FFFFFF" />
-
-        <Button
-            android:id="@+id/btnAnalyzer"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Analisador"
-            android:textSize="11sp"
-            android:minWidth="0dp"
-            android:textColor="#FFFFFF" />
+            android:textColor="#FFFFFF"
+            android:background="@android:color/transparent" />
     </LinearLayout>
 
+    <!-- Drawer panel -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:padding="8dp"
-        android:background="#E3F2FD">
+        android:id="@+id/drawer"
+        android:layout_width="280dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@color/drawer_bg"
+        android:translationX="-280dp"
+        android:elevation="8dp">
 
-        <Button
-            android:id="@+id/btnUp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/up"
-            android:minWidth="0dp"
-            android:insetLeft="0dp"
-            android:insetRight="0dp" />
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
 
-        <TextView
-            android:id="@+id/txtPath"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:paddingLeft="8dp"
-            android:paddingRight="8dp"
-            android:singleLine="true"
-            android:ellipsize="start"
-            android:textStyle="bold"
-            android:textSize="14sp"
-            android:text="/" />
+            <LinearLayout
+                android:id="@+id/drawerContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="8dp" />
+        </ScrollView>
     </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingLeft="8dp"
-        android:paddingRight="8dp">
-
-        <EditText
-            android:id="@+id/editSearch"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:hint="@string/search_hint"
-            android:singleLine="true"
-            android:imeOptions="actionSearch"
-            android:textSize="14sp" />
-
-        <Button
-            android:id="@+id/btnNewFolder"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/new_folder"
-            android:textSize="12sp"
-            android:minWidth="0dp" />
-
-        <Button
-            android:id="@+id/btnNewFile"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/new_file"
-            android:textSize="12sp"
-            android:minWidth="0dp" />
-
-        <Button
-            android:id="@+id/btnPaste"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/paste"
-            android:textSize="12sp"
-            android:minWidth="0dp" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingLeft="12dp"
-        android:paddingRight="8dp">
-
-        <Spinner
-            android:id="@+id/spinFilter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-
-        <TextView
-            android:id="@+id/txtStorage"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:paddingLeft="8dp"
-            android:textSize="12sp"
-            android:textColor="#546E7A" />
-
-        <Button
-            android:id="@+id/btnToggleHidden"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/show_hidden"
-            android:textSize="12sp"
-            android:minWidth="0dp" />
-
-        <Button
-            android:id="@+id/btnSelect"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Selecionar"
-            android:textSize="12sp"
-            android:minWidth="0dp" />
-
-        <Button
-            android:id="@+id/btnSort"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/sort"
-            android:textSize="12sp"
-            android:minWidth="0dp" />
-    </LinearLayout>
-
-    <GridView
-        android:id="@+id/gridHome"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:numColumns="2"
-        android:verticalSpacing="8dp"
-        android:horizontalSpacing="8dp"
-        android:padding="8dp"
-        android:visibility="visible" />
-
-    <ListView
-        android:id="@+id/listFiles"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:divider="#ECEFF1"
-        android:dividerHeight="1dp" />
-
-    <ProgressBar
-        android:id="@+id/progress"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:visibility="gone" />
-
-    <TextView
-        android:id="@+id/txtEmpty"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:padding="24dp"
-        android:text="@string/empty"
-        android:textColor="#90A4AE"
-        android:visibility="gone" />
-</LinearLayout>
+</FrameLayout>

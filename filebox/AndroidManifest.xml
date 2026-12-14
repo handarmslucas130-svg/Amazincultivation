@@ -28,6 +28,10 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+
         <provider
             android:name=".LocalFileProvider"
             android:authorities="com.filebox.explorer.files"
