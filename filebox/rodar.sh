@@ -1,14 +1,19 @@
 #!/usr/bin/env bash
 set -uo pipefail
 cd "$(dirname "$0")"
-grep -q "PREENCHER" APP.md && { echo "Preencha o APP.md primeiro."; exit 1; }
+ROOT="$(pwd)"
+MYREA="$(cd "$ROOT/../my-rea" && pwd)"
 
-for rodada in $(seq 1 10); do
+if grep -q "PREENCHER" APP.md; then
+  echo "Preencha o APP.md primeiro."
+  exit 1
+fi
+
+for rodada in $(seq 1 20); do
   grep -q '^- \[ \]' CHECKLIST.md || break
   echo "== Rodada $rodada =="
-  claude --agent responsavel --permission-mode auto \
-    -p "Continue o CHECKLIST.md até não restar item pendente." \
-    || { echo "O Claude Code encerrou com erro."; exit 1; }
+  node "$MYREA/bin/agents.js" checklist "$ROOT/CHECKLIST.md" "$ROOT" \
+    || { echo "Falha ao executar agentes."; break; }
 done
 
 echo "Pendentes: $(grep -c '^- \[ \]' CHECKLIST.md)"

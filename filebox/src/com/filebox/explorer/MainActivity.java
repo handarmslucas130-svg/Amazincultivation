@@ -593,9 +593,23 @@ public class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- zip
 
-    private void extractArchive(File zip) {
-        File base = FileOps.uniqueTarget(zip.getParentFile(), stripExtension(zip.getName()));
-        runExtract(zip, "", base);
+    private void extractArchive(final File zip) {
+        final String targetName = stripExtension(zip.getName());
+        final String[] options = new String[]{ targetName + "/", "Endereço actual", "Escolha o endereço" };
+        new AlertDialog.Builder(this)
+                .setTitle("Extrair os ficheiros selecionados para")
+                .setSingleChoiceItems(options, 0, null)
+                .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        int pos = ((AlertDialog) dialog).getListView().getCheckedItemPosition();
+                        File base;
+                        if (pos == 0) base = FileOps.uniqueTarget(zip.getParentFile(), targetName);
+                        else base = currentDir;
+                        runExtract(zip, "", base);
+                    }
+                })
+                .setNegativeButton("Cancelar", null)
+                .show();
     }
 
     private void extractEntry(Entry entry) {
