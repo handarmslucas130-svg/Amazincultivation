@@ -51,6 +51,10 @@ import java.util.List;
 import java.util.Locale;
 
 /** File browser with ZIP browsing and extraction. */
+/**
+ * Main screen of FileBox. Shows the file grid, drawer, selection bar and
+ * handles navigation, copy/move/delete/rename and ZIP browsing.
+ */
 public class MainActivity extends Activity {
 
     private static final int REQUEST_STORAGE = 41;
@@ -1370,13 +1374,11 @@ public class MainActivity extends Activity {
         PackageManager pm = getPackageManager();
         PackageInfo info = pm.getPackageArchiveInfo(file.getAbsolutePath(), 0);
         String md5 = "";
-        try {
+        try (java.io.FileInputStream fis = new java.io.FileInputStream(file)) {
             MessageDigest md = MessageDigest.getInstance("MD5");
-            java.io.FileInputStream fis = new java.io.FileInputStream(file);
             byte[] buf = new byte[8192];
             int n;
             while ((n = fis.read(buf)) > 0) md.update(buf, 0, n);
-            fis.close();
             md5 = new BigInteger(1, md.digest()).toString(16);
         } catch (Exception e) { md5 = e.getMessage(); }
         String body;
