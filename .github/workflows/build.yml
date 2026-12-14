@@ -1,0 +1,42 @@
+name: Build FileBox APK
+
+on:
+  push:
+    branches: [main, 'freebuff/**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android SDK
+        run: |
+          set -e
+          mkdir -p tools/android-sdk/cmdline-tools
+          cd tools/android-sdk/cmdline-tools
+          curl -sL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o cmdline-tools.zip
+          unzip -q cmdline-tools.zip
+          mv cmdline-tools latest
+          cd ../../..
+          yes | tools/android-sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=tools/android-sdk "platforms;android-35" "build-tools;35.0.0" >/dev/null
+          echo "SDK installed"
+
+      - name: Build APK
+        run: chmod +x filebox/build.sh && ./filebox/build.sh
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FileBox-APK
+          path: filebox/build/*.apk
