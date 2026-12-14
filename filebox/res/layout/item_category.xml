@@ -9,8 +9,10 @@
 
     <ImageView
         android:id="@+id/imgCatIcon"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:padding="12dp"
+        android:background="@drawable/circle_bg"
         android:src="@drawable/ic_folder" />
 
     <TextView
