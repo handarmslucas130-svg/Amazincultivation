@@ -31,6 +31,54 @@
                 android:background="@android:color/transparent"
                 android:minWidth="0dp" />
 
+            <Button
+                android:id="@+id/btnHome"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:text="⌂"
+                android:textSize="18sp"
+                android:textColor="@color/text_white"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp" />
+
+            <Button
+                android:id="@+id/btnLocal"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="Local  ✕"
+                android:textSize="12sp"
+                android:textColor="@color/text_white"
+                android:background="@color/surface"
+                android:minWidth="0dp"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp" />
+
+            <Button
+                android:id="@+id/btnTab1"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:text=" "
+                android:background="@color/surface"
+                android:minWidth="0dp" />
+
+            <Button
+                android:id="@+id/btnTab2"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:text=" "
+                android:background="@color/surface"
+                android:minWidth="0dp" />
+
+            <Button
+                android:id="@+id/btnCrown"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:text="★"
+                android:textSize="16sp"
+                android:textColor="#FFD700"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp" />
+
             <TextView
                 android:id="@+id/txtPath"
                 android:layout_width="0dp"
@@ -38,9 +86,18 @@
                 android:layout_weight="1"
                 android:text="FileBox"
                 android:textColor="@color/text_white"
-                android:textSize="18sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 android:paddingLeft="8dp" />
+
+            <TextView
+                android:id="@+id/txtStorage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textColor="@color/text_white"
+                android:textSize="12sp"
+                android:paddingRight="4dp" />
 
             <Button
                 android:id="@+id/btnSearch"
@@ -100,7 +157,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:numColumns="3"
+            android:numColumns="4"
             android:verticalSpacing="8dp"
             android:horizontalSpacing="8dp"
             android:padding="8dp"

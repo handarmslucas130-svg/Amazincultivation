@@ -99,6 +99,21 @@ public class FileAdapter extends BaseAdapter {
             }
             info.setText(FileOps.humanSize(entry.size) + " · " + FileOps.date(entry.modified));
         }
+
+        TextView badge = row.findViewById(R.id.txtBadge);
+        if (badge != null) {
+            if (entry.dir && gridMode) {
+                String b = badgeFor(entry.name);
+                if (b != null) {
+                    badge.setText(b);
+                    badge.setVisibility(View.VISIBLE);
+                } else {
+                    badge.setVisibility(View.GONE);
+                }
+            } else {
+                badge.setVisibility(View.GONE);
+            }
+        }
         return row;
     }
 
@@ -126,6 +141,20 @@ public class FileAdapter extends BaseAdapter {
                 });
             }
         });
+    }
+
+    private static String badgeFor(String name) {
+        String n = name.toLowerCase();
+        if (n.equals("dcim") || n.contains("camera")) return "📷";
+        if (n.equals("download") || n.contains("download")) return "⬇";
+        if (n.equals("android")) return "🤖";
+        if (n.equals("documents") || n.contains("doc")) return "📄";
+        if (n.equals("movies") || n.contains("video")) return "▶";
+        if (n.equals("music") || n.contains("audio")) return "♪";
+        if (n.equals("pictures") || n.contains("image") || n.contains("photo")) return "🖼";
+        if (n.equals("ringtones") || n.contains("notif")) return "🔔";
+        if (n.equals("miui")) return "⬇";
+        return null;
     }
 
     private static Bitmap decode(String path) {

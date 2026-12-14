@@ -111,6 +111,7 @@ public class MainActivity extends Activity {
     private Spinner spinFilter;
     private int filterMode = 0;
     private TextView txtPath;
+    private TextView txtStorage;
     private TextView txtEmpty;
     private EditText editSearch;
 
@@ -126,6 +127,7 @@ public class MainActivity extends Activity {
         progress = findViewById(R.id.progress);
         drawer = findViewById(R.id.drawer);
         txtPath = findViewById(R.id.txtPath);
+        txtStorage = findViewById(R.id.txtStorage);
 
         txtEmpty = findViewById(R.id.txtEmpty);
         editSearch = findViewById(R.id.editSearch);
@@ -163,6 +165,14 @@ public class MainActivity extends Activity {
         });
         findViewById(R.id.btnMore).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showMoreMenu(); }
+        });
+        View crown = findViewById(R.id.btnCrown);
+        if (crown != null) crown.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { toast("EX PRO"); }
+        });
+        View local = findViewById(R.id.btnLocal);
+        if (local != null) local.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { toast("Local"); }
         });
         findViewById(R.id.btnNewFolder).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -1115,9 +1125,11 @@ public class MainActivity extends Activity {
         mode = 0;
         gridHome.setVisibility(View.VISIBLE);
         listFiles.setVisibility(View.GONE);
+        if (gridFiles != null) gridFiles.setVisibility(View.GONE);
         findViewById(R.id.barSelection).setVisibility(View.GONE);
         txtPath.setText(getString(R.string.app_name));
         txtEmpty.setVisibility(View.GONE);
+        updateStorage();
     }
 
     private void showList() {
@@ -1498,6 +1510,23 @@ public class MainActivity extends Activity {
                 refresh();
             }
         });
+    }
+
+    private void updateStorage() {
+        if (txtStorage == null) return;
+        try {
+            File root = Environment.getExternalStorageDirectory();
+            if (root == null) return;
+            StatFs sf = new StatFs(root.getAbsolutePath());
+            long total = sf.getTotalBytes();
+            long free = sf.getAvailableBytes();
+            if (total > 0) {
+                int usedPct = (int) (((total - free) * 100L) / total);
+                txtStorage.setText(usedPct + "%");
+            }
+        } catch (Exception e) {
+            // ignore
+        }
     }
 
     private void applyViewMode() {
