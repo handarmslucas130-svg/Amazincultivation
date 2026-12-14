@@ -1274,6 +1274,46 @@ public class MainActivity extends Activity {
         root.removeAllViews();
         int pad = (int) (8 * getResources().getDisplayMetrics().density);
 
+        // Drawer header (branding)
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        header.setPadding(pad, pad, pad, pad);
+        TextView crown = new TextView(this);
+        crown.setText("★");
+        crown.setTextColor(Color.parseColor("#FFD700"));
+        crown.setTextSize(24f);
+        header.addView(crown);
+        LinearLayout titles = new LinearLayout(this);
+        titles.setOrientation(LinearLayout.VERTICAL);
+        titles.setPadding(pad, 0, 0, 0);
+        TextView title = new TextView(this);
+        title.setText("FileBox");
+        title.setTextColor(Color.WHITE);
+        title.setTextSize(18f);
+        title.setTypeface(null, android.graphics.Typeface.BOLD);
+        TextView subtitle = new TextView(this);
+        subtitle.setText("Pro");
+        subtitle.setTextColor(Color.GRAY);
+        subtitle.setTextSize(12f);
+        titles.addView(title);
+        titles.addView(subtitle);
+        header.addView(titles);
+        TextView search = new TextView(this);
+        search.setText("🔍");
+        search.setTextColor(Color.WHITE);
+        search.setTextSize(18f);
+        search.setPadding(pad, 0, 0, 0);
+        header.addView(search);
+        root.addView(header);
+
+        View divider = new View(this);
+        divider.setBackgroundColor(Color.DKGRAY);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 1);
+        lp.setMargins(0, pad, 0, pad);
+        divider.setLayoutParams(lp);
+        root.addView(divider);
+
         // Helper to add a simple item
         // Section: Sistema
         addDrawerItem(root, "Sistema", false, new View.OnClickListener() {
