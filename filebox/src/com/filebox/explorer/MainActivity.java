@@ -136,15 +136,15 @@ public class MainActivity extends Activity {
         if (gridFiles != null) gridFiles.setAdapter(adapter);
 
         final String[] catNames = new String[]{"Imagens","Vídeos","Áudio","Documentos","APK","Arquivos","Recentes","Favoritos","Arquivos grandes","Armazenamento"};
-        final String[] catGlyphs = new String[]{"🖼","🎬","🎵","📄","📦","📁","🕒","★","📊","💾"};
+        final int[] catIcons = new int[]{R.drawable.ic_cat_image,R.drawable.ic_cat_video,R.drawable.ic_cat_audio,R.drawable.ic_cat_document,R.drawable.ic_cat_apk,R.drawable.ic_cat_folder,R.drawable.ic_cat_recent,R.drawable.ic_cat_favorite,R.drawable.ic_cat_large,R.drawable.ic_cat_storage};
         final int[] catColors = new int[]{0xFFE91E63,0xFF2196F3,0xFF9C27B0,0xFF795548,0xFF4CAF50,0xFF2196F3,0xFF607D8B,0xFFFFC107,0xFF009688,0xFF3F51B5};
         ArrayAdapter<String> catAdapter = new ArrayAdapter<String>(this, R.layout.item_category, R.id.txtCatName, catNames) {
             @Override public View getView(int position, View convertView, ViewGroup parent) {
                 View v = super.getView(position, convertView, parent);
-                TextView icon = v.findViewById(R.id.txtCatIcon);
-                if (icon != null) {
-                    icon.setText(catGlyphs[position]);
-                    icon.setBackgroundColor(catColors[position]);
+                ImageView img = v.findViewById(R.id.imgCatIcon);
+                if (img != null) {
+                    img.setImageResource(catIcons[position]);
+                    img.setBackgroundColor(catColors[position]);
                 }
                 return v;
             }
