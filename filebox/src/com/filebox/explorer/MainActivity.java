@@ -106,6 +106,8 @@ public class MainActivity extends Activity {
 
     private FileAdapter adapter;
     private ListView listFiles;
+    private GridView gridFiles;
+    private boolean gridMode = false;
     private Spinner spinFilter;
     private int filterMode = 0;
     private TextView txtPath;
@@ -119,6 +121,7 @@ public class MainActivity extends Activity {
         ensureStoragePermission();
 
         listFiles = findViewById(R.id.listFiles);
+        gridFiles = findViewById(R.id.gridFiles);
         gridHome = findViewById(R.id.gridHome);
         progress = findViewById(R.id.progress);
         drawer = findViewById(R.id.drawer);
@@ -128,6 +131,7 @@ public class MainActivity extends Activity {
         editSearch = findViewById(R.id.editSearch);
         adapter = new FileAdapter(this);
         listFiles.setAdapter(adapter);
+        if (gridFiles != null) gridFiles.setAdapter(adapter);
 
         final String[] catNames = new String[]{"Imagens","Vídeos","Áudio","Documentos","APK","Arquivos","Recentes","Favoritos","Arquivos grandes","Armazenamento"};
         final int[] catIcons = new int[]{R.drawable.ic_image,R.drawable.ic_file,R.drawable.ic_file,R.drawable.ic_file,R.drawable.ic_file,R.drawable.ic_folder,R.drawable.ic_file,R.drawable.ic_file,R.drawable.ic_file,R.drawable.ic_folder};
@@ -213,6 +217,21 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
+        if (gridFiles != null) {
+            gridFiles.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+                @Override public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                    Entry entry = adapter.getItem(position);
+                    if (selectionMode) { toggleSelection(entry); return; }
+                    openEntry(entry);
+                }
+            });
+            gridFiles.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+                @Override public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
+                    showActions(adapter.getItem(position));
+                    return true;
+                }
+            });
+        }
 
         editSearch.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
@@ -317,6 +336,7 @@ public class MainActivity extends Activity {
                         adapter.setItems(items);
                         txtPath.setText(dir.getAbsolutePath());
                         txtEmpty.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
+                        applyViewMode();
                     }
                 });
             }
@@ -348,6 +368,7 @@ public class MainActivity extends Activity {
                         sortEntries(filtered);
                         adapter.setItems(filtered);
                         txtEmpty.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
+                        applyViewMode();
                         if (err != null) toast(getString(R.string.fail, err));
                     }
                 });
@@ -1102,7 +1123,7 @@ public class MainActivity extends Activity {
     private void showList() {
         mode = 1;
         gridHome.setVisibility(View.GONE);
-        listFiles.setVisibility(View.VISIBLE);
+        applyViewMode();
         refresh();
     }
 
@@ -1137,6 +1158,7 @@ public class MainActivity extends Activity {
         }
         sortEntries(items);
         adapter.setItems(items);
+        applyViewMode();
         txtPath.setText("Recentes");
     }
 
@@ -1151,6 +1173,7 @@ public class MainActivity extends Activity {
         }
         sortEntries(items);
         adapter.setItems(items);
+        applyViewMode();
         txtPath.setText("Favoritos");
     }
 
@@ -1170,6 +1193,7 @@ public class MainActivity extends Activity {
                     @Override public void run() {
                         progress.setVisibility(View.GONE);
                         adapter.setItems(items);
+                        applyViewMode();
                         txtPath.setText("Arquivos grandes");
                     }
                 });
@@ -1356,7 +1380,7 @@ public class MainActivity extends Activity {
                         switch (which) {
                             case 0: askNewFolder(); break;
                             case 1: refresh(); break;
-                            case 2: toast("Visualização alternada"); break;
+                            case 2: gridMode = !gridMode; applyViewMode(); toast(gridMode ? "Visualização em grade" : "Visualização em lista"); break;
                             case 3: toast("Janelas"); break;
                             case 4: showAnalyzer(); break;
                             case 5: showRecent(); break;
@@ -1474,6 +1498,17 @@ public class MainActivity extends Activity {
                 refresh();
             }
         });
+    }
+
+    private void applyViewMode() {
+        if (adapter != null) adapter.setGridMode(gridMode);
+        if (gridMode) {
+            if (listFiles != null) listFiles.setVisibility(View.GONE);
+            if (gridFiles != null) gridFiles.setVisibility(View.VISIBLE);
+        } else {
+            if (gridFiles != null) gridFiles.setVisibility(View.GONE);
+            if (listFiles != null) listFiles.setVisibility(View.VISIBLE);
+        }
     }
 
     private void toast(String message) {

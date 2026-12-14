@@ -37,6 +37,7 @@ public class FileAdapter extends BaseAdapter {
 
     private final LayoutInflater inflater;
     private final List<Entry> items = new ArrayList<>();
+    private boolean gridMode = false;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService pool = Executors.newFixedThreadPool(2);
 
@@ -47,6 +48,11 @@ public class FileAdapter extends BaseAdapter {
     public void setItems(List<Entry> entries) {
         items.clear();
         if (entries != null) items.addAll(entries);
+        notifyDataSetChanged();
+    }
+
+    public void setGridMode(boolean grid) {
+        gridMode = grid;
         notifyDataSetChanged();
     }
 
@@ -69,7 +75,7 @@ public class FileAdapter extends BaseAdapter {
     public View getView(int position, View convertView, ViewGroup parent) {
         View row = convertView;
         if (row == null) {
-            row = inflater.inflate(R.layout.item_file, parent, false);
+            row = inflater.inflate(gridMode ? R.layout.item_grid : R.layout.item_file, parent, false);
         }
         Entry entry = items.get(position);
         ImageView icon = row.findViewById(R.id.imgIcon);

@@ -94,6 +94,18 @@
             android:layout_weight="1"
             android:visibility="gone" />
 
+        <!-- File grid (Visualizar) -->
+        <GridView
+            android:id="@+id/gridFiles"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:numColumns="3"
+            android:verticalSpacing="8dp"
+            android:horizontalSpacing="8dp"
+            android:padding="8dp"
+            android:visibility="gone" />
+
         <!-- Empty -->
         <TextView
             android:id="@+id/txtEmpty"
