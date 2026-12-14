@@ -8,6 +8,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.Manifest;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -111,6 +112,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        ensureStoragePermission();
 
         listFiles = findViewById(R.id.listFiles);
         gridHome = findViewById(R.id.gridHome);
@@ -281,22 +283,40 @@ public class MainActivity extends Activity {
             if (parent != null) currentDir = parent;
         }
         showingSearch = false;
-        File[] files = currentDir.listFiles();
         selected.clear();
         selectionMode = false;
         updateSelectionBar();
-        List<Entry> items = new ArrayList<>();
-        if (files != null) {
-            for (File file : files) {
-                if (!showHidden && file.getName().startsWith(".")) continue;
-                Entry entry = Entry.ofFile(file);
-                if (matchesFilter(entry)) items.add(entry);
+        final File dir = currentDir;
+        new Thread(new Runnable() {
+            @Override public void run() {
+                final List<Entry> items = new ArrayList<>();
+                File[] files = null;
+                try {
+                    files = dir.listFiles();
+                } catch (Exception e) {
+                    // ignore
+                }
+                if (files != null) {
+                    for (File file : files) {
+                        try {
+                            if (!showHidden && file.getName().startsWith(".")) continue;
+                            Entry entry = Entry.ofFile(file);
+                            if (matchesFilter(entry)) items.add(entry);
+                        } catch (Exception e) {
+                            // skip problematic entry
+                        }
+                    }
+                }
+                sortEntries(items);
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        adapter.setItems(items);
+                        txtPath.setText(dir.getAbsolutePath());
+                        txtEmpty.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
+                    }
+                });
             }
-        }
-        sortEntries(items);
-        adapter.setItems(items);
-        txtPath.setText(currentDir.getAbsolutePath());
-        txtEmpty.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
+        }).start();
     }
 
     private void refreshZip() {
@@ -694,11 +714,15 @@ public class MainActivity extends Activity {
                             return;
                         }
                         File folder = new File(currentDir, name);
-                        if (folder.mkdir()) {
-                            toast(getString(R.string.created));
-                            refresh();
-                        } else {
-                            toast(getString(R.string.fail, name));
+                        try {
+                            if (folder.mkdir()) {
+                                toast(getString(R.string.created));
+                                refresh();
+                            } else {
+                                toast(getString(R.string.fail, name));
+                            }
+                        } catch (Exception e) {
+                            toast(getString(R.string.fail, e.getMessage()));
                         }
                     }
                 })
@@ -725,7 +749,11 @@ public class MainActivity extends Activity {
                             toast(getString(R.string.fail, name));
                             return;
                         }
-                        if (file.renameTo(target)) refresh(); else toast(getString(R.string.fail, name));
+                        try {
+                            if (file.renameTo(target)) refresh(); else toast(getString(R.string.fail, name));
+                        } catch (Exception e) {
+                            toast(getString(R.string.fail, e.getMessage()));
+                        }
                     }
                 })
                 .setNegativeButton(R.string.cancel, null)
@@ -923,7 +951,13 @@ public class MainActivity extends Activity {
                     @Override public void onClick(DialogInterface dialog, int which) {
                         runBackground(new Runnable() {
                             @Override public void run() {
-                                for (File f : targets) FileOps.deleteRecursive(f);
+                                for (File f : targets) {
+                                    try {
+                                        FileOps.deleteRecursive(f);
+                                    } catch (Exception e) {
+                                        // continue
+                                    }
+                                }
                                 finishBackground(getString(R.string.deleted, targets.size() + " item(s)"), true);
                             }
                         });
@@ -1385,6 +1419,17 @@ public class MainActivity extends Activity {
             startActivity(intent);
         } catch (Exception e) {
             toast(getString(R.string.no_app));
+        }
+    }
+
+    private void ensureStoragePermission() {
+        if (android.os.Build.VERSION.SDK_INT >= 23) {
+            String[] perms = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
+            boolean need = false;
+            for (String p : perms) {
+                if (checkSelfPermission(p) != PackageManager.PERMISSION_GRANTED) { need = true; break; }
+            }
+            if (need) requestPermissions(perms, 1001);
         }
     }
 
