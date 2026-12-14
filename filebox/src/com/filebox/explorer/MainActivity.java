@@ -865,8 +865,15 @@ public class MainActivity extends Activity {
     }
 
     private void openFile(File file) {
+        String mime = FileOps.mimeOf(file.getName());
+        if (mime.startsWith("image/") || mime.startsWith("text/") || file.getName().toLowerCase().endsWith(".txt") || file.getName().toLowerCase().endsWith(".md") || file.getName().toLowerCase().endsWith(".json") || file.getName().toLowerCase().endsWith(".xml") || file.getName().toLowerCase().endsWith(".csv")) {
+            Intent v = new Intent(this, ViewerActivity.class);
+            v.putExtra("path", file.getAbsolutePath());
+            startActivity(v);
+            return;
+        }
         Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setDataAndType(LocalFileProvider.uriFor(this, file), FileOps.mimeOf(file));
+        intent.setDataAndType(LocalFileProvider.uriFor(this, file), mime);
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
         try {
             startActivity(intent);
@@ -1404,7 +1411,8 @@ public class MainActivity extends Activity {
                 else if (label.equals("Favoritos")) { showFavorites(); }
                 else if (label.equals("Adicionar")) { askNewFolder(); }
                 else if (label.equals("Analisar")) { showAnalyzer(); }
-                else if (label.equals("Reciclagem")) { /* placeholder */ }
+                else if (label.equals("Reciclagem")) { toast("Em breve"); }
+                else if (label.equals("Unid. de nuvem") || label.equals("LAN") || label.equals("FTP") || label.equals("Gestor Remoto") || label.equals("WebDAV") || label.equals("EX Navegador") || label.equals("FlashAir") || label.equals("Bluetooth")) { toast("Rede em breve"); }
                 else { showHome(); }
             }
         };
