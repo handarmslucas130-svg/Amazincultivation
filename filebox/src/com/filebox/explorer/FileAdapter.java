@@ -100,12 +100,12 @@ public class FileAdapter extends BaseAdapter {
             info.setText(FileOps.humanSize(entry.size) + " · " + FileOps.date(entry.modified));
         }
 
-        TextView badge = row.findViewById(R.id.txtBadge);
+        ImageView badge = row.findViewById(R.id.imgBadge);
         if (badge != null) {
             if (entry.dir && gridMode) {
-                String b = badgeFor(entry.name);
-                if (b != null) {
-                    badge.setText(b);
+                int b = badgeFor(entry.name);
+                if (b != 0) {
+                    badge.setImageResource(b);
                     badge.setVisibility(View.VISIBLE);
                 } else {
                     badge.setVisibility(View.GONE);
@@ -143,18 +143,18 @@ public class FileAdapter extends BaseAdapter {
         });
     }
 
-    private static String badgeFor(String name) {
+    private static int badgeFor(String name) {
         String n = name.toLowerCase();
-        if (n.equals("dcim") || n.contains("camera")) return "📷";
-        if (n.equals("download") || n.contains("download")) return "⬇";
-        if (n.equals("android")) return "🤖";
-        if (n.equals("documents") || n.contains("doc")) return "📄";
-        if (n.equals("movies") || n.contains("video")) return "▶";
-        if (n.equals("music") || n.contains("audio")) return "♪";
-        if (n.equals("pictures") || n.contains("image") || n.contains("photo")) return "🖼";
-        if (n.equals("ringtones") || n.contains("notif")) return "🔔";
-        if (n.equals("miui")) return "⬇";
-        return null;
+        if (n.equals("dcim") || n.contains("camera")) return R.drawable.ic_cat_image;
+        if (n.equals("download") || n.contains("download")) return R.drawable.ic_download;
+        if (n.equals("android")) return R.drawable.ic_cat_apk;
+        if (n.equals("documents") || n.contains("doc")) return R.drawable.ic_cat_document;
+        if (n.equals("movies") || n.contains("video")) return R.drawable.ic_cat_video;
+        if (n.equals("music") || n.contains("audio")) return R.drawable.ic_cat_audio;
+        if (n.equals("pictures") || n.contains("image") || n.contains("photo")) return R.drawable.ic_cat_image;
+        if (n.equals("ringtones") || n.contains("notif")) return R.drawable.ic_cat_favorite;
+        if (n.equals("miui")) return R.drawable.ic_download;
+        return 0;
     }
 
     private static Bitmap decode(String path) {
