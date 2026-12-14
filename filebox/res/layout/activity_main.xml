@@ -163,6 +163,44 @@
             android:padding="8dp"
             android:visibility="gone" />
 
+        <!-- Ad banner (placeholder) -->
+        <LinearLayout
+            android:id="@+id/adBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="8dp"
+            android:background="#FFFFFF">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="IQ Option"
+                android:textStyle="bold"
+                android:textColor="#000000"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="A partir de apenas 55 BRL"
+                android:textColor="#616161"
+                android:textSize="12sp"
+                android:paddingLeft="8dp" />
+
+            <Button
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ABRIR"
+                android:textColor="#FFFFFF"
+                android:background="#1565C0"
+                android:minWidth="0dp"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp" />
+        </LinearLayout>
+
         <!-- Empty -->
         <TextView
             android:id="@+id/txtEmpty"

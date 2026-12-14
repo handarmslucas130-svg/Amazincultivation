@@ -970,14 +970,17 @@ public class MainActivity extends Activity {
     private void updateSelectionBar() {
         View bar = findViewById(R.id.barSelection);
         View bottomBar = findViewById(R.id.bottomBar);
+        View adBanner = findViewById(R.id.adBanner);
         TextView count = findViewById(R.id.txtSelectionCount);
         if (selectionMode) {
             bar.setVisibility(View.VISIBLE);
             if (bottomBar != null) bottomBar.setVisibility(View.GONE);
+            if (adBanner != null) adBanner.setVisibility(View.GONE);
             count.setText(getString(R.string.selected_count, selected.size()));
         } else {
             bar.setVisibility(View.GONE);
             if (bottomBar != null) bottomBar.setVisibility(View.VISIBLE);
+            if (adBanner != null) adBanner.setVisibility(View.VISIBLE);
         }
     }
 
