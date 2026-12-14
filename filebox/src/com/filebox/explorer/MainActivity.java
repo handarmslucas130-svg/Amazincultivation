@@ -1325,69 +1325,92 @@ public class MainActivity extends Activity {
         divider.setLayoutParams(lp);
         root.addView(divider);
 
-        // Helper to add a simple item
         // Section: Sistema
-        addDrawerItem(root, "Sistema", false, new View.OnClickListener() {
+        addDrawerItem(root, "Sistema", R.drawable.ic_drawer_dot, false, new View.OnClickListener() {
             @Override public void onClick(View v) { closeDrawer(); showHome(); }
         });
-        addDrawerItem(root, "raiz", false, new View.OnClickListener() {
+        addDrawerItem(root, "raiz", R.drawable.ic_drawer_dot, false, new View.OnClickListener() {
             @Override public void onClick(View v) { closeDrawer(); openDir(Environment.getExternalStorageDirectory()); }
         });
 
         // Rede (expandable)
-        final LinearLayout redeSub = addExpandableSection(root, "Rede", new String[]{
+        final LinearLayout redeSub = addExpandableSection(root, "Rede", R.drawable.ic_drawer_dot, new String[]{
                 "Unid. de nuvem", "LAN", "FTP", "Gestor Remoto", "WebDAV", "EX Navegador", "FlashAir", "Bluetooth"
         });
 
         // Favoritos (expandable)
-        final LinearLayout favSub = addExpandableSection(root, "Favoritos", new String[]{
+        final LinearLayout favSub = addExpandableSection(root, "Favoritos", R.drawable.ic_drawer_star, new String[]{
                 "Adicionar", "Download", "Pesquisar na Web"
         });
 
         // Tipo (expandable)
-        final LinearLayout tipoSub = addExpandableSection(root, "Tipo", new String[]{
+        final LinearLayout tipoSub = addExpandableSection(root, "Tipo", R.drawable.ic_drawer_home, new String[]{
                 "Fotografias", "Vídeos", "Áudio", "APP", "Livros", "Compactado"
         });
 
         // Ferramentas (expandable)
-        final LinearLayout ferrSub = addExpandableSection(root, "Ferramentas", new String[]{
+        final LinearLayout ferrSub = addExpandableSection(root, "Ferramentas", R.drawable.ic_drawer_briefcase, new String[]{
                 "Novos arquivos", "Limpar", "Reciclagem", "EX Downloader", "Analisar", "Esconder Lista",
                 "EX Editor de Texto", "Explorador Root"
         });
 
-        addDrawerItem(root, "Vídeos disfarçados", false, null);
-        addDrawerItem(root, "Imagens disfarçadas", false, null);
+        addDrawerItem(root, "Vídeos disfarçados", R.drawable.ic_drawer_dot, false, null);
+        addDrawerItem(root, "Imagens disfarçadas", R.drawable.ic_drawer_dot, false, null);
         addToggleItem(root, "Mostrar multimédia oculta", false);
         addToggleItem(root, "Mostrar ficheiros ocultos", showHidden);
-        addDrawerItem(root, "Configurações", false, new View.OnClickListener() {
+        addDrawerItem(root, "Configurações", R.drawable.ic_drawer_dot, false, new View.OnClickListener() {
             @Override public void onClick(View v) { closeDrawer(); openSettings(); }
         });
     }
 
-    private void addDrawerItem(LinearLayout parent, String label, boolean sub, View.OnClickListener click) {
+    private void addDrawerItem(LinearLayout parent, String label, int iconRes, boolean sub, View.OnClickListener click) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        row.setPadding(12, 10, 12, 10);
+        ImageView icon = new ImageView(this);
+        icon.setImageResource(iconRes);
+        icon.setLayoutParams(new LinearLayout.LayoutParams(20, 20));
+        icon.setPadding(0, 0, 12, 0);
+        row.addView(icon);
         TextView tv = new TextView(this);
-        tv.setText((sub ? "   •  " : "•  ") + label);
+        tv.setText(label);
         tv.setTextColor(Color.WHITE);
         tv.setTextSize(14f);
-        tv.setPadding(12, 10, 12, 10);
-        if (click != null) tv.setOnClickListener(click);
-        parent.addView(tv);
+        row.addView(tv);
+        if (click != null) row.setOnClickListener(click);
+        parent.addView(row);
     }
 
-    private LinearLayout addExpandableSection(LinearLayout parent, String title, String[] items) {
-        TextView header = new TextView(this);
-        header.setText(title + "  ▾");
-        header.setTextColor(Color.WHITE);
-        header.setTextSize(15f);
-        header.setTypeface(null, android.graphics.Typeface.BOLD);
+    private LinearLayout addExpandableSection(LinearLayout parent, String title, int iconRes, String[] items) {
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(android.view.Gravity.CENTER_VERTICAL);
         header.setPadding(12, 12, 12, 12);
+        ImageView icon = new ImageView(this);
+        icon.setImageResource(iconRes);
+        icon.setLayoutParams(new LinearLayout.LayoutParams(20, 20));
+        icon.setPadding(0, 0, 12, 0);
+        header.addView(icon);
+        TextView titleTv = new TextView(this);
+        titleTv.setText(title);
+        titleTv.setTextColor(Color.WHITE);
+        titleTv.setTextSize(15f);
+        titleTv.setTypeface(null, android.graphics.Typeface.BOLD);
+        titleTv.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        header.addView(titleTv);
+        TextView arrow = new TextView(this);
+        arrow.setText("▾");
+        arrow.setTextColor(Color.WHITE);
+        arrow.setTextSize(14f);
+        header.addView(arrow);
         parent.addView(header);
 
         final LinearLayout sub = new LinearLayout(this);
         sub.setOrientation(LinearLayout.VERTICAL);
         sub.setVisibility(View.GONE);
         for (String it : items) {
-            addDrawerItem(sub, it, true, makeSubClick(it));
+            addDrawerItem(sub, it, R.drawable.ic_drawer_dot, true, makeSubClick(it));
         }
         parent.addView(sub);
 
