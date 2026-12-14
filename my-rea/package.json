@@ -1,0 +1,20 @@
+{
+  "name": "my-rea",
+  "version": "0.1.0",
+  "description": "MCP server + CLI for AI-assisted reverse engineering (binaries, apps you own or have the right to analyze)",
+  "license": "MIT",
+  "bin": {
+    "my-rea": "./bin/cli.js",
+    "my-rea-agents": "./bin/agents.js"
+  },
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "setup": "node bin/cli.js setup",
+    "agents": "node bin/agents.js list",
+    "agent": "node bin/agents.js run"
+  },
+  "dependencies": {
+    "@openrouter/sdk": "^1.5.221"
+  }
+}

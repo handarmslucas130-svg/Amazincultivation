@@ -1,0 +1,13 @@
+tools/
+rea/
+amostra/
+node_modules/
+filebox/build/
+my-rea/node_modules/
+*.apk
+*.dex
+
+filebox/gen/
+filebox/res-compiled.zip
+filebox/debug.keystore
+my-rea/package-lock.json

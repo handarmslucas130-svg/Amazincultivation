@@ -1,0 +1,142 @@
+package com.filebox.explorer;
+
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.LruCache;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+/** Shows one row per entry with an icon or thumbnail, the name and a short detail line. */
+public class FileAdapter extends BaseAdapter {
+
+    private static final int THUMB_TARGET = 96;
+
+    private static final LruCache<String, Bitmap> THUMBS;
+    static {
+        int maxKb = (int) (Runtime.getRuntime().maxMemory() / 1024 / 8);
+        if (maxKb < 2048) maxKb = 2048;
+        THUMBS = new LruCache<String, Bitmap>(maxKb) {
+            @Override
+            protected int sizeOf(String key, Bitmap value) {
+                return value.getByteCount() / 1024;
+            }
+        };
+    }
+
+    private final LayoutInflater inflater;
+    private final List<Entry> items = new ArrayList<>();
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final ExecutorService pool = Executors.newFixedThreadPool(2);
+
+    public FileAdapter(Context context) {
+        this.inflater = LayoutInflater.from(context);
+    }
+
+    public void setItems(List<Entry> entries) {
+        items.clear();
+        if (entries != null) items.addAll(entries);
+        notifyDataSetChanged();
+    }
+
+    @Override
+    public int getCount() {
+        return items.size();
+    }
+
+    @Override
+    public Entry getItem(int position) {
+        return items.get(position);
+    }
+
+    @Override
+    public long getItemId(int position) {
+        return position;
+    }
+
+    @Override
+    public View getView(int position, View convertView, ViewGroup parent) {
+        View row = convertView;
+        if (row == null) {
+            row = inflater.inflate(R.layout.item_file, parent, false);
+        }
+        Entry entry = items.get(position);
+        ImageView icon = row.findViewById(R.id.imgIcon);
+        TextView name = row.findViewById(R.id.txtName);
+        TextView info = row.findViewById(R.id.txtInfo);
+
+        name.setText(entry.name);
+        if (entry.dir) {
+            icon.setImageResource(R.drawable.ic_folder);
+            String detail = entry.inZip() ? "pasta no ZIP" : FileOps.childCount(entry.file) + " item(s)";
+            info.setText(detail + " · " + FileOps.date(entry.modified));
+            icon.setTag(null);
+        } else {
+            String mime = FileOps.mimeOf(entry.name);
+            if (mime.startsWith("image/") && entry.file != null && !entry.inZip()) {
+                loadThumbnail(icon, entry.file.getAbsolutePath());
+            } else {
+                icon.setTag(null);
+                icon.setImageResource(mime.startsWith("image/") ? R.drawable.ic_image
+                        : ZipBrowser.isZipName(entry.name) ? R.drawable.ic_folder : R.drawable.ic_file);
+            }
+            info.setText(FileOps.humanSize(entry.size) + " · " + FileOps.date(entry.modified));
+        }
+        return row;
+    }
+
+    private void loadThumbnail(final ImageView view, final String path) {
+        view.setTag(path);
+        view.setImageResource(R.drawable.ic_image);
+        Bitmap cached = THUMBS.get(path);
+        if (cached != null) {
+            view.setImageBitmap(cached);
+            return;
+        }
+        pool.execute(new Runnable() {
+            @Override
+            public void run() {
+                final Bitmap bitmap = decode(path);
+                if (bitmap != null) THUMBS.put(path, bitmap);
+                main.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (path.equals(view.getTag())) {
+                            if (bitmap != null) view.setImageBitmap(bitmap);
+                            else view.setImageResource(R.drawable.ic_image);
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    private static Bitmap decode(String path) {
+        try {
+            BitmapFactory.Options bounds = new BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            BitmapFactory.decodeFile(path, bounds);
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null;
+            int scale = 1;
+            while (bounds.outWidth / scale > THUMB_TARGET || bounds.outHeight / scale > THUMB_TARGET) {
+                scale *= 2;
+            }
+            BitmapFactory.Options opts = new BitmapFactory.Options();
+            opts.inSampleSize = scale;
+            return BitmapFactory.decodeFile(path, opts);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+}
